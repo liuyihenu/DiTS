@@ -32,5 +32,5 @@ class GatedFusion(nn.Module):
         alpha = self.gate_net(concat)
 
         # 融合
-        # fused = (1 - alpha) * gcn_vec + alpha * bert_trans
+        fused = (1 - alpha) * gcn_vec + alpha * bert_trans
         return self.out_proj(fused)
